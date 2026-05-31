@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products – Greenden</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-deep: #1a3a2a; --green-mid: #2d6a4f; --green-light: #52b788;
+      --green-pale: #d8f3dc; --cream: #faf7f0; --clay: #c8a97a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--green-deep); overflow-x: hidden; }
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+    nav { position: sticky; top: 0; z-index: 50; background: rgba(250,247,240,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(82,183,136,0.2); }
+    .nav-link { position: relative; color: var(--green-deep); font-weight: 500; letter-spacing: 0.03em; text-decoration: none; transition: color 0.3s; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -3px; width: 0; height: 2px; background: var(--green-light); transition: width 0.3s; }
+    .nav-link:hover { color: var(--green-mid); }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .nav-link.active { color: var(--green-mid); }
+    .btn-primary { display: inline-block; background: var(--green-deep); color: var(--cream); padding: 14px 36px; border-radius: 8px; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; transition: all 0.3s; }
+    .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); }
+
+    /* Hero Banner */
+    .page-hero { background: var(--green-deep); color: white; padding: 5rem 6vw 4rem; position: relative; overflow: hidden; }
+    .page-hero::before { content: '🌿'; position: absolute; right: 8vw; top: 50%; transform: translateY(-50%); font-size: 14rem; opacity: 0.07; pointer-events: none; }
+    .page-hero p.lead { font-size: 1.05rem; color: rgba(255,255,255,0.65); font-weight: 300; max-width: 520px; line-height: 1.8; margin-top: 1rem; }
+
+    /* Filter Bar */
+    .filter-bar { background: white; padding: 1.25rem 6vw; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; border-bottom: 1px solid rgba(82,183,136,0.1); position: sticky; top: 68px; z-index: 40; box-shadow: 0 2px 12px rgba(26,58,42,0.05); }
+    .filter-chip { border: 1.5px solid rgba(82,183,136,0.3); color: var(--green-mid); background: transparent; padding: 7px 18px; border-radius: 999px; font-size: 0.83rem; font-weight: 500; cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif; }
+    .filter-chip:hover, .filter-chip.active { background: var(--green-deep); color: white; border-color: var(--green-deep); }
+    .filter-label { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8ea390; font-weight: 500; margin-right: 0.5rem; }
+
+    /* Search */
+    .search-wrap { margin-left: auto; position: relative; }
+    .search-input { border: 1.5px solid rgba(82,183,136,0.3); border-radius: 8px; padding: 8px 16px 8px 40px; font-size: 0.85rem; font-family: 'DM Sans', sans-serif; color: var(--green-deep); background: var(--cream); outline: none; width: 220px; transition: border-color 0.3s; }
+    .search-input:focus { border-color: var(--green-light); }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; pointer-events: none; }
+
+    /* Products Grid */
+    .products-section { padding: 3rem 6vw 6rem; max-width: 1400px; margin: 0 auto; }
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem; }
+
+    /* Product Card */
+    .product-card { background: white; border-radius: 20px; overflow: hidden; border: 1px solid rgba(82,183,136,0.1); transition: all 0.35s cubic-bezier(0.25,0.8,0.25,1); cursor: pointer; position: relative; }
+    .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(26,58,42,0.14); border-color: rgba(82,183,136,0.3); }
+    .product-card:hover .card-cta { opacity: 1; transform: translateY(0); }
+    .card-image { height: 220px; display: flex; align-items: center; justify-content: center; font-size: 5.5rem; position: relative; overflow: hidden; }
+    .card-badge { position: absolute; top: 12px; left: 12px; font-size: 0.7rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .badge-new { background: var(--green-light); color: white; }
+    .badge-sale { background: var(--clay); color: white; }
+    .badge-popular { background: var(--green-deep); color: white; }
+    .card-fav { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s; }
+    .card-fav:hover { transform: scale(1.15); }
+    .card-body { padding: 1.25rem 1.25rem 1rem; }
+    .card-category { font-size: 0.72rem; color: var(--green-light); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.3rem; }
+    .card-name { font-size: 1.05rem; color: var(--green-deep); margin-bottom: 0.4rem; }
+    .card-care { font-size: 0.78rem; color: #8ea390; margin-bottom: 0.75rem; }
+    .card-footer { padding: 0 1.25rem 1.25rem; display: flex; align-items: center; justify-content: space-between; }
+    .card-price { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green-mid); }
+    .card-price-old { font-size: 0.8rem; color: #b0b8b3; text-decoration: line-through; margin-left: 0.4rem; font-family: 'DM Sans', sans-serif; }
+    .card-cta { background: var(--green-deep); color: white; border: none; padding: 9px 18px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.3s; opacity: 0; transform: translateY(4px); }
+    .card-cta:hover { background: var(--green-mid); }
+    .care-icons { display: flex; gap: 0.5rem; padding: 0 1.25rem 1rem; }
+    .care-icon { font-size: 0.8rem; background: var(--green-pale); padding: 4px 10px; border-radius: 6px; color: var(--green-mid); }
+
+    /* Sort / Results bar */
+    .results-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+    .results-count { font-size: 0.88rem; color: #8ea390; }
+    .sort-select { border: 1.5px solid rgba(82,183,136,0.25); border-radius: 8px; padding: 8px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--green-deep); background: white; outline: none; cursor: pointer; }
+
+    footer { background: var(--green-deep); color: white; padding: 3rem 6vw 2rem; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: rgba(255,255,255,0.4); flex-wrap:wrap; gap:1rem; }
+    .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width:1024px) { .products-grid { grid-template-columns: repeat(3,1fr); } }
+    @media (max-width:768px) { .products-grid { grid-template-columns: repeat(2,1fr); } .filter-bar { top: 60px; } }
+    @media (max-width:480px) { .products-grid { grid-template-columns: 1fr 1fr; gap:1rem; } .search-wrap { width: 100%; } .search-input { width:100%; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div style="max-width:1400px;margin:0 auto;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;height:68px;">
+    <a href="index.html" style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--green-deep);text-decoration:none;display:flex;align-items:center;gap:0.5rem;">
+      <span style="background:var(--green-mid);color:white;width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;">🌿</span>
+      Greenden
+    </a>
+    <div style="display:flex;align-items:center;gap:2.5rem;">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="products.html" class="nav-link active">Products</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="products.html" class="btn-primary" style="padding:10px 24px;font-size:0.88rem;">Shop Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div style="max-width:1400px;margin:0 auto;">
+    <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--green-light);margin-bottom:0.75rem;">Our Collection</div>
+    <h1 style="font-size:clamp(2.5rem,5vw,4rem);line-height:1.15;color:white;">Find Your <em style="color:var(--green-light);">Perfect</em> Plant</h1>
+    <p class="lead">Over 50 hand-picked species for every home, every lifestyle, every light condition. Browse, fall in love, and let nature in.</p>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-chip active">All Plants</button>
+  <button class="filter-chip">Indoor</button>
+  <button class="filter-chip">Succulents</button>
+  <button class="filter-chip">Tropical</button>
+  <button class="filter-chip">Air Purifying</button>
+  <button class="filter-chip">Pet Friendly</button>
+  <button class="filter-chip">Easy Care</button>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" placeholder="Search plants..."/>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products-section">
+  <div class="results-bar">
+    <span class="results-count">Showing <strong>24</strong> of 200+ plants</span>
+    <select class="sort-select">
+      <option>Sort: Popular First</option>
+      <option>Price: Low to High</option>
+      <option>Price: High to Low</option>
+      <option>Newest First</option>
+      <option>Easiest to Care</option>
+    </select>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Card 1 -->
+    <div class="product-card">
+      <div class="card-image" style="background:linear-gradient(135deg,#b7e4c7,#74c69d);">
+        🌿
+        <span class="card-badge badge-popular">Popular</span>
+        <span class="card-fav">♡</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Tropical</div>
+        <h4 class="card-name">Monstera Deliciosa</h4>
+        <p class="card-care">Low maintenance • Statement plant</p>
+      </div>
+      <div class="care-icons">
+        <span class="care-icon">🌤️ Indirect</span>
+        <span class="care-icon">💧 Low</span>
+      </div>
+      <div class="card-footer">
+        <div><span class="card-price">₹599</span></div>
+        <button class="card-cta">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="card-image" style="background:linear-gradient(135deg,#e9f5ee,#b7e4c7);">
+        🌸
+        <span class="card-badge badge-new">New</span>
+        <span class="card-fav">♡</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Air Purifying</div>
+        <h4 class="card-name">Peace Lily</h4>
+        <p class="card-care">Pet-friendly • Blooms indoors</p>
+      </div>
+      <div class="care-icons">
+        <span class="care-icon">🌑 Low</span>
+        <span class="care-icon">💧 Medium</span>
+      </div>
+      <div class="card-footer">
+        <div><span class="card-price">₹449</span></div>
+        <button class="card-cta">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="card-image" style="background:linear-gradient(135deg,#f2f7e8,#c5e8a3);">
+        🌵
+        <span class="card-badge badge-sale">Sale</span>
+        <span class="card-fav">♡</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Succulent</div>
+        <h4 class="card-name">Golden Barrel Cactus</h4>
+        <p class="card-care">Drought tolerant • Sunny spots</p>
+      </div>
+      <div class="care-icons">
+        <span class="care-icon">☀️ Full Sun</span>
+        <span class="care-icon">💧 Very Low</span>
+      </div>
+      <div class="card-footer">
+        <div><span class="card-price">₹249</span><span class="card-price-old">₹349</span></div>
+        <button class="card-cta">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card">
+      <div class="card-image" style="background:linear-gradient(135deg,#fef5e0,#f5d78c);">
+        🪴
+        <span class="card-fav">♡</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Indoor</div>
+        <h4 class="card-name">Fiddle Leaf Fig</h4>
+        <p class="card-care">Statement piece • Bright rooms</p>
+      </div>
+      <div class="care-icons">
+        <span class="care-icon">🌤️ Bright</span>
+        <span class="care-icon">💧 Medium</span>
+      </div>
+      <div class="card-footer">
+        <div><span class="card-price">₹799</span></div>
+        <button class="card-cta">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="product-card">
+      <div class="card-image" style="background:linear-gradient(135deg,#e8f4ea,#a8d8b8);">
+        🍃
+        <span class="card-badge badge-popular">Popular</span>
+        <span class="card-fav">♡</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Easy Care</div>
+        <h4 class="card-name">Pothos Golden</h4>
+        <p class="card-care">Beginner-friendly • Trailing vine</p>
+      </div>
+      <div class="care-icons">
+        <span class="care-icon">🌑 Any Light</span>
+        <span class="care-icon">💧 Low</span>
+      </div>
+      <div class="card-footer">
+        <div><span class="card-price">₹199</span></div>
+        <button class="card-cta">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="product-card">
+      <div class="card-image" style="background:linear-gradient(135deg,#e0f2f1,#80cbc4);">
+        🌴
+        <span class="card-badge badge-new">New</span>
+        <span class="card-fav">♡</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Tropical</div>
+        <h4 class="card-name">Bird of Paradise</h4>
+        <p class="card-care">Dramatic foliage • Floor plant</p>
+      </div>
+      <div class="care-icons">
+        <span class="care-icon">☀️ Bright</span>
+        <span class="care-icon">💧 Medium</span>
+      </div>
+      <div class="card-footer">
+        <div><span class="card-price">₹1,199</span></div>
+        <button class="card-cta">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="product-card">
+      <div class="card-image" style="background:linear-gradient(135deg,#fce4ec,#f48fb1);">
+        🌺
+        <span class="card-fav">♡</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Flowering</div>
+        <h4 class="card-name">Anthurium Red</h4>
+        <p class="card-care">Exotic blooms • Air purifier</p>
+      </div>
+      <div class="care-icons">
+        <span class="care-icon">🌤️ Medium</span>
+        <span class="care-icon">💧 Regular</span>
+      </div>
+      <div class="card-footer">
+        <div><span class="card-price">₹649</span></div>
+        <button class="card-cta">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="product-card">
+      <div class="card-image" style="background:linear-gradient(135deg,#e8eaf6,#9fa8da);">
+        🪴
+        <span class="card-badge badge-sale">Sale</span>
+        <span class="card-fav">♡</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Succulent</div>
+        <h4 class="card-name">Aloe Vera</h4>
+        <p class="card-care">Medicinal • Nearly indestructible</p>
+      </div>
+      <div class="care-icons">
+        <span class="care-icon">☀️ Bright</span>
+        <span class="care-icon">💧 Very Low</span>
+      </div>
+      <div class="card-footer">
+        <div><span class="card-price">₹179</span><span class="card-price-old">₹249</span></div>
+        <button class="card-cta">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="product-card">
+      <div class="card-image" style="background:linear-gradient(135deg,#f3e5f5,#ce93d8);">
+        🌱
+        <span class="card-fav">♡</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Air Purifying</div>
+        <h4 class="card-name">Snake Plant</h4>
+        <p class="card-care">NASA-approved air cleaner</p>
+      </div>
+      <div class="care-icons">
+        <span class="care-icon">🌑 Any</span>
+        <span class="care-icon">💧 Very Low</span>
+      </div>
+      <div class="card-footer">
+        <div><span class="card-price">₹299</span></div>
+        <button class="card-cta">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 10 -->
+    <div class="product-card">
+      <div class="card-image" style="background:linear-gradient(135deg,#e0f7fa,#4dd0e1);">
+        🌿
+        <span class="card-badge badge-popular">Popular</span>
+        <span class="card-fav">♡</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Tropical</div>
+        <h4 class="card-name">ZZ Plant</h4>
+        <p class="card-care">Glossy leaves • Office-perfect</p>
+      </div>
+      <div class="care-icons">
+        <span class="care-icon">🌑 Low</span>
+        <span class="care-icon">💧 Low</span>
+      </div>
+      <div class="card-footer">
+        <div><span class="card-price">₹399</span></div>
+        <button class="card-cta">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 11 -->
+    <div class="product-card">
+      <div class="card-image" style="background:linear-gradient(135deg,#fff8e1,#ffcc02);">
+        🌻
+        <span class="card-badge badge-new">New</span>
+        <span class="card-fav">♡</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Flowering</div>
+        <h4 class="card-name">Mini Sunflower</h4>
+        <p class="card-care">Cheerful • Bright windowsill</p>
+      </div>
+      <div class="care-icons">
+        <span class="care-icon">☀️ Full Sun</span>
+        <span class="care-icon">💧 Regular</span>
+      </div>
+      <div class="card-footer">
+        <div><span class="card-price">₹349</span></div>
+        <button class="card-cta">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 12 -->
+    <div class="product-card">
+      <div class="card-image" style="background:linear-gradient(135deg,#e8f5e9,#66bb6a);">
+        🍀
+        <span class="card-fav">♡</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Pet Friendly</div>
+        <h4 class="card-name">Spider Plant</h4>
+        <p class="card-care">Safe for cats & dogs</p>
+      </div>
+      <div class="care-icons">
+        <span class="care-icon">🌤️ Indirect</span>
+        <span class="care-icon">💧 Moderate</span>
+      </div>
+      <div class="card-footer">
+        <div><span class="card-price">₹229</span></div>
+        <button class="card-cta">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Load more -->
+  <div style="text-align:center;margin-top:4rem;">
+    <button style="border:1.5px solid var(--green-mid);color:var(--green-mid);background:transparent;padding:14px 48px;border-radius:10px;font-size:0.9rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.3s;" onmouseover="this.style.background='var(--green-pale)'" onmouseout="this.style.background='transparent'">Load More Plants</button>
+    <p style="font-size:0.82rem;color:#8ea390;margin-top:1rem;">Showing 12 of 200+ plants</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:1400px;margin:0 auto;">
+    <div class="footer-bottom">
+      <span style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green-light);">🌿 Greenden</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <span>© 2025 Greenden. Made with 🌿</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – Greenden</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-deep: #1a3a2a; --green-mid: #2d6a4f; --green-light: #52b788;
+      --green-pale: #d8f3dc; --cream: #faf7f0; --clay: #c8a97a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--green-deep); overflow-x: hidden; }
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+    nav { position: sticky; top: 0; z-index: 50; background: rgba(250,247,240,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(82,183,136,0.2); }
+    .nav-link { position: relative; color: var(--green-deep); font-weight: 500; letter-spacing: 0.03em; text-decoration: none; transition: color 0.3s; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -3px; width: 0; height: 2px; background: var(--green-light); transition: width 0.3s; }
+    .nav-link:hover { color: var(--green-mid); }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .nav-link.active { color: var(--green-mid); }
+    .btn-primary { display: inline-block; background: var(--green-deep); color: var(--cream); padding: 14px 36px; border-radius: 8px; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; transition: all 0.3s; }
+    .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); }
+
+    /* Page Hero */
+    .page-hero { background: var(--green-deep); padding: 5rem 6vw 4rem; position: relative; overflow: hidden; }
+    .page-hero::before { content: '✉️'; position: absolute; right: 8vw; top: 50%; transform: translateY(-50%); font-size: 14rem; opacity: 0.05; pointer-events: none; }
+    .page-hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); color: white; line-height: 1.15; }
+    .page-hero h1 em { color: var(--green-light); font-style: italic; }
+    .page-hero p { font-size: 1.05rem; color: rgba(255,255,255,0.6); font-weight: 300; max-width: 520px; line-height: 1.8; margin-top: 1rem; }
+
+    /* Layout */
+    .contact-layout { max-width: 1400px; margin: 0 auto; padding: 5rem 6vw; display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+
+    /* Info column */
+    .info-col {}
+    .section-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green-light); font-weight: 500; margin-bottom: 1rem; }
+    .info-col h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.2; color: var(--green-deep); margin-bottom: 1rem; }
+    .info-col > p { font-size: 0.95rem; color: #5a7060; line-height: 1.8; font-weight: 300; margin-bottom: 2.5rem; }
+
+    .contact-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-card { display: flex; align-items: flex-start; gap: 1.25rem; background: white; padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(82,183,136,0.12); transition: all 0.3s; }
+    .contact-card:hover { border-color: rgba(82,183,136,0.35); box-shadow: 0 6px 24px rgba(26,58,42,0.08); transform: translateX(4px); }
+    .contact-icon { width: 48px; height: 48px; background: var(--green-pale); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .contact-card-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-light); font-weight: 500; margin-bottom: 0.3rem; }
+    .contact-card-value { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--green-deep); }
+    .contact-card-sub { font-size: 0.8rem; color: #8ea390; margin-top: 0.2rem; }
+
+    /* Hours */
+    .hours-table { background: var(--green-deep); border-radius: 16px; padding: 1.75rem; margin-top: 1.5rem; }
+    .hours-table h4 { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-light); margin-bottom: 1.25rem; }
+    .hours-row { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.88rem; }
+    .hours-row:last-child { border: none; }
+    .hours-row .day { color: rgba(255,255,255,0.6); }
+    .hours-row .time { color: white; font-weight: 500; }
+    .hours-row .time.closed { color: rgba(255,255,255,0.3); }
+
+    /* Social */
+    .social-row { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .social-btn { width: 44px; height: 44px; border-radius: 10px; background: white; border: 1.5px solid rgba(82,183,136,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer; transition: all 0.25s; text-decoration: none; }
+    .social-btn:hover { background: var(--green-pale); border-color: var(--green-light); transform: translateY(-2px); }
+
+    /* Form column */
+    .form-col { background: white; border-radius: 24px; padding: 3rem; border: 1px solid rgba(82,183,136,0.1); box-shadow: 0 8px 40px rgba(26,58,42,0.07); }
+    .form-title { font-size: 1.8rem; color: var(--green-deep); margin-bottom: 0.5rem; }
+    .form-subtitle { font-size: 0.88rem; color: #8ea390; margin-bottom: 2.5rem; font-weight: 300; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--green-deep); letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+    input, select, textarea { width: 100%; border: 1.5px solid rgba(82,183,136,0.2); border-radius: 10px; padding: 12px 16px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--green-deep); background: var(--cream); outline: none; transition: all 0.3s; resize: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--green-light); box-shadow: 0 0 0 3px rgba(82,183,136,0.1); background: white; }
+    input::placeholder, textarea::placeholder { color: #b0c0b4; }
+    .form-note { font-size: 0.78rem; color: #8ea390; margin-top: 0.4rem; }
+
+    .topic-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .topic-chip { border: 1.5px solid rgba(82,183,136,0.25); background: transparent; color: var(--green-mid); padding: 7px 16px; border-radius: 999px; font-size: 0.8rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.25s; }
+    .topic-chip:hover, .topic-chip.active { background: var(--green-deep); color: white; border-color: var(--green-deep); }
+
+    .submit-btn { width: 100%; background: var(--green-deep); color: white; border: none; padding: 16px; border-radius: 10px; font-size: 0.95rem; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.3s; letter-spacing: 0.04em; margin-top: 1rem; }
+    .submit-btn:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,58,42,0.2); }
+
+    .privacy-note { text-align: center; font-size: 0.75rem; color: #a0b0a5; margin-top: 1rem; line-height: 1.6; }
+
+    /* FAQ Section */
+    .faq-section { background: var(--green-pale); padding: 5rem 6vw; }
+    .faq-inner { max-width: 800px; margin: 0 auto; }
+    .faq-item { background: white; border-radius: 14px; overflow: hidden; margin-bottom: 1rem; border: 1px solid rgba(82,183,136,0.12); }
+    .faq-q { padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 500; font-size: 0.95rem; color: var(--green-deep); transition: background 0.2s; user-select: none; }
+    .faq-q:hover { background: #f7fdf9; }
+    .faq-arrow { font-size: 0.7rem; color: var(--green-light); transition: transform 0.3s; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; font-size: 0.88rem; color: #5a7060; line-height: 1.8; font-weight: 300; }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 1.5rem 1.25rem; }
+    .faq-item.open .faq-arrow { transform: rotate(90deg); }
+
+    footer { background: var(--green-deep); color: white; padding: 3rem 6vw 2rem; }
+    .footer-bottom { max-width:1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: rgba(255,255,255,0.4); flex-wrap:wrap; gap:1rem; }
+    .footer-links { display: flex; gap: 2rem; flex-wrap:wrap; }
+    .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: white; }
+
+    .success-msg { display: none; background: var(--green-pale); border: 1px solid var(--green-light); border-radius: 12px; padding: 1.25rem; text-align: center; font-size: 0.9rem; color: var(--green-mid); font-weight: 500; margin-top: 1rem; }
+
+    @media (max-width:1024px) { .contact-layout { grid-template-columns: 1fr; gap: 3rem; } }
+    @media (max-width:640px) { .contact-layout { padding: 3rem 5vw; } .form-row { grid-template-columns: 1fr; } .form-col { padding: 2rem 1.5rem; } .faq-section { padding: 3rem 5vw; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div style="max-width:1400px;margin:0 auto;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;height:68px;">
+    <a href="index.html" style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--green-deep);text-decoration:none;display:flex;align-items:center;gap:0.5rem;">
+      <span style="background:var(--green-mid);color:white;width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;">🌿</span>
+      Greenden
+    </a>
+    <div style="display:flex;align-items:center;gap:2.5rem;">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+      <a href="products.html" class="btn-primary" style="padding:10px 24px;font-size:0.88rem;">Shop Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div style="max-width:1400px;margin:0 auto;">
+    <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--green-light);margin-bottom:0.75rem;">Get in Touch</div>
+    <h1>We'd Love to <em>Hear</em><br/>From You</h1>
+    <p>Questions about a plant, an order, or just want to share your garden story? We're here and we care.</p>
+  </div>
+</div>
+
+<!-- CONTACT LAYOUT -->
+<div class="contact-layout">
+
+  <!-- LEFT: Info -->
+  <div class="info-col">
+    <p class="section-label">Our Details</p>
+    <h2>Let's Start a<br/>Conversation</h2>
+    <p>Whether you're a first-time plant parent or a seasoned botanist, our team is here to help you find the perfect green companion.</p>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-card-label">Visit Us</div>
+          <div class="contact-card-value">42, Green Park Avenue, Chennai</div>
+          <div class="contact-card-sub">Tamil Nadu, India — 600 001</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-card-label">Call Us</div>
+          <div class="contact-card-value">+91 98765 43210</div>
+          <div class="contact-card-sub">Mon–Sat, 9 AM to 7 PM</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-card-label">Email Us</div>
+          <div class="contact-card-value">hello@greenden.in</div>
+          <div class="contact-card-sub">We reply within 24 hours</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-card-label">WhatsApp</div>
+          <div class="contact-card-value">+91 98765 43210</div>
+          <div class="contact-card-sub">Quick replies for order queries</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hours-table">
+      <h4>Business Hours</h4>
+      <div class="hours-row"><span class="day">Monday – Friday</span><span class="time">9:00 AM – 7:00 PM</span></div>
+      <div class="hours-row"><span class="day">Saturday</span><span class="time">9:00 AM – 5:00 PM</span></div>
+      <div class="hours-row"><span class="day">Sunday</span><span class="time closed">Closed</span></div>
+    </div>
+
+    <div>
+      <p style="font-size:0.8rem;color:#8ea390;margin-top:1.5rem;margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:500;">Follow Us</p>
+      <div class="social-row">
+        <a class="social-btn" href="#" title="Instagram">📸</a>
+        <a class="social-btn" href="#" title="Facebook">📘</a>
+        <a class="social-btn" href="#" title="YouTube">▶️</a>
+        <a class="social-btn" href="#" title="Pinterest">📌</a>
+        <a class="social-btn" href="#" title="Twitter">🐦</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Form -->
+  <div class="form-col">
+    <h3 class="form-title">Send us a Message</h3>
+    <p class="form-subtitle">Fill in the form below — we'll get back to you within one business day.</p>
+
+    <div>
+      <div class="form-group">
+        <label>What's this about?</label>
+        <div class="topic-chips">
+          <button class="topic-chip active">🛍️ Order Query</button>
+          <button class="topic-chip">🌱 Plant Care Advice</button>
+          <button class="topic-chip">🔄 Returns</button>
+          <button class="topic-chip">🤝 Wholesale</button>
+          <button class="topic-chip">💬 General</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="fname">First Name *</label>
+          <input type="text" id="fname" placeholder="Ravi"/>
+        </div>
+        <div>
+          <label for="lname">Last Name *</label>
+          <input type="text" id="lname" placeholder="Kumar"/>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" placeholder="ravi@email.com"/>
+        </div>
+        <div>
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="order">Order ID (if applicable)</label>
+        <input type="text" id="order" placeholder="GRD-2025-XXXXX"/>
+        <p class="form-note">Found in your confirmation email</p>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Your Message *</label>
+        <textarea id="message" rows="5" placeholder="Tell us how we can help you..."></textarea>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+        <input type="checkbox" id="newsletter" style="width:auto;accent-color:var(--green-mid);"/>
+        <label for="newsletter" style="margin-bottom:0;cursor:pointer;font-size:0.82rem;color:#5a7060;">Subscribe to our plant care newsletter & offers</label>
+      </div>
+
+      <button class="submit-btn" onclick="handleSubmit()">Send Message →</button>
+      <div id="successMsg" class="success-msg">🌿 Thank you! We've received your message and will reply within 24 hours.</div>
+      <p class="privacy-note">By submitting, you agree to our Privacy Policy. We never share your information with third parties.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAP PLACEHOLDER -->
+<div style="background:var(--green-deep);height:280px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(82,183,136,0.03) 0px, rgba(82,183,136,0.03) 1px,transparent 1px,transparent 40px);"></div>
+  <div style="text-align:center;position:relative;z-index:1;">
+    <div style="font-size:3rem;margin-bottom:1rem;">📍</div>
+    <p style="color:rgba(255,255,255,0.7);font-size:0.9rem;font-weight:300;">42, Green Park Avenue, Chennai — 600 001</p>
+    <a href="https://maps.google.com" target="_blank" style="display:inline-block;margin-top:1rem;background:var(--green-light);color:var(--green-deep);padding:10px 28px;border-radius:8px;font-size:0.85rem;font-weight:600;text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Open in Google Maps →</a>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <p style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--green-light);font-weight:500;margin-bottom:0.75rem;">Help Centre</p>
+      <h2 style="font-size:2.2rem;color:var(--green-deep);">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-item open">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        How long does delivery take? <span class="faq-arrow">▶</span>
+      </div>
+      <div class="faq-a">We deliver within 2–4 business days across India. Metro cities (Chennai, Bengaluru, Mumbai, Delhi) typically receive orders within 2 days. You'll receive a tracking link via SMS and email once your order ships.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        What if my plant arrives damaged? <span class="faq-arrow">▶</span>
+      </div>
+      <div class="faq-a">No worries! We offer a 30-day replacement guarantee. Simply send us a photo of the damaged plant at hello@greenden.in within 48 hours of delivery, and we'll dispatch a healthy replacement at no extra cost.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Do you offer bulk/wholesale orders? <span class="faq-arrow">▶</span>
+      </div>
+      <div class="faq-a">Yes! We supply plants to offices, hotels, restaurants, and event planners. Reach out via the contact form above or email us directly at wholesale@greenden.in for custom pricing and delivery arrangements.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Which plants are suitable for beginners? <span class="faq-arrow">▶</span>
+      </div>
+      <div class="faq-a">Great question! We recommend starting with Pothos, Snake Plant, ZZ Plant, or Aloe Vera — all are extremely forgiving and thrive in a variety of conditions. Each comes with a care guide tailored for beginners.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Can I return a plant I'm unhappy with? <span class="faq-arrow">▶</span>
+      </div>
+      <div class="faq-a">Due to the perishable nature of plants, we don't accept returns. However, our 30-day guarantee covers any plant that arrives unhealthy or dies within the first month despite following our care instructions.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bottom">
+    <span style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green-light);">🌿 Greenden</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span>© 2025 Greenden. Made with 🌿</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.topic-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    item.classList.toggle('open');
+  }
+
+  function handleSubmit() {
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    const fname = document.getElementById('fname').value;
+    if (!email || !message || !fname) {
+      alert('Please fill in the required fields (Name, Email, Message).');
+      return;
+    }
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = 'Sending...';
+    btn.style.opacity = '0.7';
+    setTimeout(() => {
+      btn.style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }, 1200);
+  }
+</script>
+</body>
+</html>
